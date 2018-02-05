@@ -11,6 +11,9 @@
 #include <stdio.h>
 #include "gtest/gtest.h"
 
+// TODO(ZX-1646): Make this work on ARM64.
+#if !defined(__aarch64__)
+
 namespace {
 
 class TEST_NAME : public ::testing::Test {
@@ -106,3 +109,5 @@ TEST_F(TEST_NAME, TESTCASE_NAME) {
   }
 #endif
 }
+
+#endif
