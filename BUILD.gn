@@ -11,7 +11,7 @@ executable("tests") {
     "main.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
     "//third_party/libc-tests/third_party/nacl-ported-tests/abi:small_tests",
     "//third_party/libc-tests/third_party/nacl-ported-tests/bigalloc:small_tests",
     "//third_party/libc-tests/third_party/nacl-ported-tests/dup:small_tests",
@@ -36,7 +36,7 @@ executable("libc-tests-broken") {
     "main.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
     "//third_party/libc-tests/third_party/nacl-ported-tests/fdopen_test:small_tests",
     "//third_party/libc-tests/third_party/nacl-ported-tests/file:small_tests",
     "//third_party/libc-tests/third_party/nacl-ported-tests/libc:small_tests_broken",
@@ -52,7 +52,7 @@ executable("libc-large-tests") {
     "main.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
     "//third_party/libc-tests/third_party/nacl-ported-tests/libc:large_tests",
   ]
 }
