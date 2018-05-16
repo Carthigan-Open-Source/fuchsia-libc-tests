@@ -1,7 +1,8 @@
-Name: Nacl Tests
+Name: NaCl Tests
 URL: https://chromium.googlesource.com/native_client/src/native_client.git/+/master/tests/
 Commit: d8b6edffa1a2eb3db8d24deaad71969b0f437aef
-License: 3-clause BSD
+License: BSD
+License File: LICENSE.fuchsia
 
 Description:
 These are the tests which were written to test the Nacl/Pnacl sandbox.
