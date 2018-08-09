@@ -41,6 +41,10 @@ defines_list = [
     "TDATA_LARGE_ALIGN",
     "TBSS_LARGE_ALIGN",
   ],
+  [
+    "ExternLargeAlign",
+    "EXTERN_LARGE_ALIGN"
+  ]
 ]
 
 source_set("small_tests") {
@@ -51,6 +55,12 @@ source_set("small_tests") {
     case_name = casename_defines[0]
     deps += [ ":test_" + case_name ]
   }
+}
+
+shared_library("page_align_tls_dso") {
+  sources = [
+    "dso.cc",
+  ]
 }
 
 foreach(casename_defines, defines_list) {
@@ -69,6 +79,9 @@ foreach(casename_defines, defines_list) {
     deps = [
       "//third_party/gtest",
     ]
+    if (case_name == "ExternLargeAlign") {
+      deps += [ ":page_align_tls_dso" ]
+    }
     foreach(defines, casename_defines) {
       cflags_cc += [ "-D" + defines ]
     }
