@@ -11,9 +11,6 @@
 #include <stdio.h>
 #include "gtest/gtest.h"
 
-// TODO(ZX-1646): Make this work on ARM64.
-#if !defined(__aarch64__)
-
 namespace {
 
 class TEST_NAME : public ::testing::Test {
@@ -60,6 +57,10 @@ __thread static int tbss3 __attribute__((aligned(0x1000)));
 # endif
 #endif
 
+#ifdef EXTERN_LARGE_ALIGN
+#include "dso.h"
+#endif
+
 #ifdef WITH_PTHREAD
 static void *thread_proc(void *arg) {
   return arg;
@@ -102,6 +103,12 @@ TEST_F(TEST_NAME, TESTCASE_NAME) {
   AlignCheck(&tbss3, 0x1000);
 # endif
 #endif
+
+#if EXTERN_LARGE_ALIGN
+  AlignCheck(&extern_large_align_var, 0x2000);
+  ASSERT_EQ(extern_large_align_var, magic_constant);
+#endif
+
 #ifdef WITH_PTHREAD
   /* This is dead code but it makes linker use pthread library */
   if (dummy == -1) {
@@ -109,5 +116,3 @@ TEST_F(TEST_NAME, TESTCASE_NAME) {
   }
 #endif
 }
-
-#endif
