@@ -9,6 +9,6 @@ source_set("small_tests") {
     "vaarg.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }

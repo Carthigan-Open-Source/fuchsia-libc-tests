@@ -16,6 +16,6 @@ source_set("small_tests") {
     "sincos_test.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }

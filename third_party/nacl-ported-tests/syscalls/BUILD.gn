@@ -10,7 +10,7 @@ source_set("small_tests") {
     "semaphore_tests.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }
 
@@ -22,6 +22,6 @@ source_set("small_tests_broken") {
     "timefuncs_test.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }
