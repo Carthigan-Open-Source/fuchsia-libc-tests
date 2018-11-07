@@ -14,7 +14,7 @@ source_set("small_tests") {
   ]
   deps = [
     ":slackslotstest",
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }
 
@@ -29,6 +29,6 @@ source_set("slackslotstest") {
     "longjmp_stackslots_test.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }

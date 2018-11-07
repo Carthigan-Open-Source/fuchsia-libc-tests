@@ -13,7 +13,7 @@ source_set("small_tests") {
     "wcstoll.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }
 
@@ -24,7 +24,7 @@ source_set("large_tests") {
     "malloc_realloc_calloc_free.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }
 
@@ -35,6 +35,6 @@ source_set("small_tests_broken") {
     "timezone.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }

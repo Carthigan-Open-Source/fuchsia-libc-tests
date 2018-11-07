@@ -11,6 +11,6 @@ source_set("small_tests") {
     "dup_test.cc",
   ]
   deps = [
-    "//third_party/gtest",
+    "//third_party/googletest:gtest",
   ]
 }

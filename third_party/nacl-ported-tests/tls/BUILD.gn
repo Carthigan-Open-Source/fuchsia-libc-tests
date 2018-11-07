@@ -77,7 +77,7 @@ foreach(casename_defines, defines_list) {
       "tls.cc",
     ]
     deps = [
-      "//third_party/gtest",
+      "//third_party/googletest:gtest",
     ]
     if (case_name == "ExternLargeAlign") {
       deps += [ ":page_align_tls_dso" ]
