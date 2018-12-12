@@ -40,11 +40,12 @@ defines_list = [
     "WITH_TBSS",
     "TDATA_LARGE_ALIGN",
     "TBSS_LARGE_ALIGN",
-  ],
-  [
-    "ExternLargeAlign",
-    "EXTERN_LARGE_ALIGN"
   ]
+# TODO(CF-237): Enable this when runtests runs packages correctly.
+# [
+#   "ExternLargeAlign",
+#   "EXTERN_LARGE_ALIGN"
+# ]
 ]
 
 source_set("small_tests") {
