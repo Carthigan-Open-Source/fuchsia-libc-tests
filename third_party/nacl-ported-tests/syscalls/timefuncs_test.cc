@@ -204,7 +204,7 @@ struct timespec t_suspend[] = {
     { 1, 500 * NANOS_PER_MILLI, },
 };
 
-INSTANTIATE_TEST_CASE_P(NanoSleep,
-                        TimeFuncTests,
-                        ::testing::ValuesIn(t_suspend));
+INSTANTIATE_TEST_SUITE_P(NanoSleep,
+                         TimeFuncTests,
+                         ::testing::ValuesIn(t_suspend));
 

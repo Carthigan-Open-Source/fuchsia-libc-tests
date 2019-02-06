@@ -57,9 +57,9 @@ TEST_P(SinCosDoubleTests, TestSinCos) {
   }
 }
 
-INSTANTIATE_TEST_CASE_P(SinCosD,
-                        SinCosDoubleTests,
-                        ::testing::ValuesIn(generate_params<double>()));
+INSTANTIATE_TEST_SUITE_P(SinCosD,
+                         SinCosDoubleTests,
+                         ::testing::ValuesIn(generate_params<double>()));
 
 TEST_P(SinCosFloatTests, TestSinCos) {
   float a = GetParam();
@@ -79,6 +79,6 @@ TEST_P(SinCosFloatTests, TestSinCos) {
 }
 }
 
-INSTANTIATE_TEST_CASE_P(SinCosF,
-                        SinCosFloatTests,
-                        ::testing::ValuesIn(generate_params<float>()));
+INSTANTIATE_TEST_SUITE_P(SinCosF,
+                         SinCosFloatTests,
+                         ::testing::ValuesIn(generate_params<float>()));

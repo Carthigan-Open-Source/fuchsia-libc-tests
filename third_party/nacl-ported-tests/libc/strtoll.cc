@@ -57,7 +57,5 @@ struct test_param params[] = {
     { "7FFFFFFFFFFFFFFF", 0x7FFFFFFFFFFFFFFFLL, 16}
 };
 
-INSTANTIATE_TEST_CASE_P(StrToll,
-                        StrTollTests,
-                        ::testing::ValuesIn(params));
+INSTANTIATE_TEST_SUITE_P(StrToll, StrTollTests, ::testing::ValuesIn(params));
 

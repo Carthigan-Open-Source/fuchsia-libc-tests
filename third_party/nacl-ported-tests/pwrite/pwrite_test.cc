@@ -188,9 +188,9 @@ struct test_param params1[] = {
     {O_WRONLY | O_APPEND, NULL},
 };
 
-INSTANTIATE_TEST_CASE_P(PwriteObeysOffset,
-                        PwriteObeysOffsetTests,
-                        ::testing::ValuesIn(params1));
+INSTANTIATE_TEST_SUITE_P(PwriteObeysOffset,
+                         PwriteObeysOffsetTests,
+                         ::testing::ValuesIn(params1));
 
 class PwriteDoesNotAffectReadPosTests : public PwriteTests {};
 
@@ -233,9 +233,9 @@ struct test_param params2[] = {
     {O_RDWR | O_APPEND, NULL},
 };
 
-INSTANTIATE_TEST_CASE_P(PwriteDoesNotAffectReadPos,
-                        PwriteDoesNotAffectReadPosTests,
-                        ::testing::ValuesIn(params2));
+INSTANTIATE_TEST_SUITE_P(PwriteDoesNotAffectReadPos,
+                         PwriteDoesNotAffectReadPosTests,
+                         ::testing::ValuesIn(params2));
 
 class PwriteDoesNotAffectWritePosTests : public PwriteTests {};
 
@@ -288,9 +288,9 @@ struct test_param params3[] = {
     {O_WRONLY | O_APPEND, (void*)1},
 };
 
-INSTANTIATE_TEST_CASE_P(PwriteDoesNotAffectWritePos,
-                        PwriteDoesNotAffectWritePosTests,
-                        ::testing::ValuesIn(params3));
+INSTANTIATE_TEST_SUITE_P(PwriteDoesNotAffectWritePos,
+                         PwriteDoesNotAffectWritePosTests,
+                         ::testing::ValuesIn(params3));
 
 class PreadObeysOffsetAndDoesNotAffectReadPtrTests : public PwriteTests {};
 
@@ -330,6 +330,6 @@ struct test_param params4[] = {
     {O_RDWR | O_APPEND, NULL},
 };
 
-INSTANTIATE_TEST_CASE_P(PreadObeysOffsetAndDoesNotAffectReadPtr,
-                        PreadObeysOffsetAndDoesNotAffectReadPtrTests,
-                        ::testing::ValuesIn(params4));
+INSTANTIATE_TEST_SUITE_P(PreadObeysOffsetAndDoesNotAffectReadPtr,
+                         PreadObeysOffsetAndDoesNotAffectReadPtrTests,
+                         ::testing::ValuesIn(params4));

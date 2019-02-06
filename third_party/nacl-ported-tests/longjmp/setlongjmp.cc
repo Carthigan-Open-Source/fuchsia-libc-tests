@@ -46,5 +46,6 @@ TEST_P(SetLongJmpTests, TestSetLongJmp) {
   }
 }
 
-INSTANTIATE_TEST_CASE_P(SetLongJmp, SetLongJmpTests,
-                        ::testing::Values(1, 0, -1));
+INSTANTIATE_TEST_SUITE_P(SetLongJmp,
+                         SetLongJmpTests,
+                         ::testing::Values(1, 0, -1));
