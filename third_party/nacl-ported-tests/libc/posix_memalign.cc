@@ -58,6 +58,11 @@ TEST_F(PosixMemAlignTests, TestPosixMemAlign) {
     i++;
   }
 
+// These tests check that an actual failure occurs but ASan catches these
+// as errors and causes the entire test binary to exit. We can still test
+// these on non ASan builds but for ASan builds we should avoid testing
+// them.
+#if !__has_feature(address_sanitizer)
   /* Check that a non-power of 2 alignment fails. */
   ASSERT_EQ(posix_memalign((void**)&outp, 7, 20 * sizeof(char)), EINVAL)
       << "posix_memaligned failed to return EINVAL for non-pow2!";
@@ -66,4 +71,5 @@ TEST_F(PosixMemAlignTests, TestPosixMemAlign) {
   ASSERT_EQ(posix_memalign((void**)&outp, sizeof(void*) - 1,
                      20 * sizeof(char)), EINVAL)
       << "posix_memaligned failed to return EINVAL for non-pow2!";
+#endif
 }
