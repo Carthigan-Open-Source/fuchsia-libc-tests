@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/package.gni")
+import("//build/test/test_package.gni")
 
 executable("tests") {
   output_name = "libc-tests"
@@ -57,9 +57,7 @@ executable("libc-large-tests") {
   ]
 }
 
-package("libc-tests") {
-  testonly = true
-
+test_package("libc-tests") {
   deps = [
     ":libc-large-tests",
     ":libc-tests-broken",
@@ -74,15 +72,17 @@ package("libc-tests") {
     {
       name = "libc-large-tests"
     },
+    {
+      name = "libc-tests-broken"
+      disabled = true
+    },
   ]
 
-  binaries = [ {
-        name = "libc-tests-broken"
-      } ]
-
-  resources = [ {
-        path = rebase_path(
-                "third_party/nacl-ported-tests/fdopen_test/fdopen_testdata")
-        dest = "testdata/fdopen_testdata"
-      } ]
+  resources = [
+    {
+      path = rebase_path(
+              "third_party/nacl-ported-tests/fdopen_test/fdopen_testdata")
+      dest = "testdata/fdopen_testdata"
+    },
+  ]
 }

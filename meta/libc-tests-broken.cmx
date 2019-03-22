@@ -1,0 +1,10 @@
+{
+    "program": {
+        "binary": "test/disabled/libc-tests-broken"
+    },
+    "sandbox": {
+        "features": [
+            "system-temp"
+        ]
+    }
+}

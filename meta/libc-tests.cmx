@@ -1,0 +1,10 @@
+{
+    "program": {
+        "binary": "test/libc-tests"
+    },
+    "sandbox": {
+        "features": [
+            "system-temp"
+        ]
+    }
+}
