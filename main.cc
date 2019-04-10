@@ -11,6 +11,6 @@ const char *testdata_dir;
 
 int main(int argc, char* argv[]) {
   ::testing::InitGoogleTest(&argc, argv);
-  testdata_dir = "/system/data/testdata";
+  testdata_dir = "/pkg/data/testdata";
   return RUN_ALL_TESTS();
 }
