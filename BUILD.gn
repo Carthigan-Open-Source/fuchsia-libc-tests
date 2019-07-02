@@ -39,7 +39,6 @@ executable("libc-tests-broken") {
     "//third_party/googletest:gtest",
     "//third_party/libc-tests/third_party/nacl-ported-tests/fdopen_test:small_tests",
     "//third_party/libc-tests/third_party/nacl-ported-tests/file:small_tests",
-    "//third_party/libc-tests/third_party/nacl-ported-tests/libc:small_tests_broken",
     "//third_party/libc-tests/third_party/nacl-ported-tests/syscalls:small_tests_broken",
     "//third_party/libc-tests/third_party/nacl-ported-tests/threads:large_tests_broken",
     "//third_party/libc-tests/third_party/nacl-ported-tests/threads:small_tests_broken",

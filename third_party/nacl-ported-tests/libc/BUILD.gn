@@ -10,6 +10,7 @@ source_set("small_tests") {
     "posix_memalign.cc",
     "strtoll.cc",
     "strtoull.cc",
+    "timezone.cc",
     "wcstoll.cc",
   ]
   deps = [
@@ -22,17 +23,6 @@ source_set("large_tests") {
 
   sources = [
     "malloc_realloc_calloc_free.cc",
-  ]
-  deps = [
-    "//third_party/googletest:gtest",
-  ]
-}
-
-source_set("small_tests_broken") {
-  testonly = true
-
-  sources = [
-    "timezone.cc",
   ]
   deps = [
     "//third_party/googletest:gtest",

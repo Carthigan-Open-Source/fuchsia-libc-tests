@@ -12,37 +12,43 @@
 
 namespace {
 
-class TimezoneTests : public ::testing::TestWithParam<struct test_param> {
- protected:
-
-  TimezoneTests() {
-    // You can do set-up work for each test here.
-  }
-
-  ~TimezoneTests() override {
-  }
-
-
-  void SetUp() override {
-  }
-
-  void TearDown() override {
-  }
-};
-
-} //namespace
-
-
-
 /*
  * Test that the C library defines the variables timezone, daylight and
- * tzname.
+ * tzname and that in Fuchsia they are GMT and there is no DST.
  *
- * Also test that tzset() sets these variables correctly based on the "TZ"
- * environment variable.
  */
 
-TEST_F(TimezoneTests, TestTimezone) {
+TEST(TimezoneTests, TZSetIsGMT) {
+  tzset();
+
+  ASSERT_EQ(strcmp(tzname[0], "GMT"), 0);
+  ASSERT_EQ(strcmp(tzname[1], ""), 0);
+  ASSERT_EQ(timezone, 0);
+  ASSERT_EQ(daylight, 0);
+}
+
+/*
+ * Test that the C library localtime_r() is GMT.
+ *
+ */
+
+TEST(TimezoneTests, LocalTimeIsGMTTime) {
+  time_t t = time(NULL);
+  struct tm lt = {};
+  localtime_r(&t, &lt);
+
+  ASSERT_GT(lt.tm_mday, 0);
+  ASSERT_LT(lt.tm_mday, 32);
+  ASSERT_EQ(lt.tm_gmtoff, 0);
+  ASSERT_EQ(strcmp(lt.tm_zone, "GMT"), 0);
+}
+
+/*
+ * Test that tzset() sets the timezone correctly based on the "TZ"
+ * environment variable. This is not supported in Fuchsia.
+ */
+
+TEST(TimezoneTests, DISABLED_SetTimezoneViaTZEnvVar) {
   int rc = setenv("TZ", "BLAH+5:30", 1);
   ASSERT_EQ(rc, 0);
 
@@ -53,3 +59,5 @@ TEST_F(TimezoneTests, TestTimezone) {
   ASSERT_EQ(strcmp(tzname[0], "BLAH"), 0);
   ASSERT_EQ(strcmp(tzname[1], "BLAH"), 0);
 }
+
+}  // namespace
