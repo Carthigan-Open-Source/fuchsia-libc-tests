@@ -104,7 +104,10 @@ TEST_F(AbiTests, CheckSizes) {
   CHECK_SIZEOF(struct dirent, 280);
 
 #if defined(__aarch64__)
-  CHECK_SIZEOF(jmp_buf, 312);
+  // TODO(ZX-1947): Soft transition adding a word to jmp_buf.
+  if (sizeof(jmp_buf) != 312) {
+    CHECK_SIZEOF(jmp_buf, 320);
+  }
 #else
   CHECK_SIZEOF(jmp_buf, 208);
 #endif
