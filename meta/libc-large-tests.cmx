@@ -1,10 +1,5 @@
 {
     "program": {
         "binary": "test/libc-large-tests"
-    },
-    "sandbox": {
-        "features": [
-            "deprecated-ambient-replace-as-executable"
-        ]
     }
 }
