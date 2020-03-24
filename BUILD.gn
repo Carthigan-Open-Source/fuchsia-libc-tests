@@ -85,3 +85,10 @@ test_package("libc-tests") {
     },
   ]
 }
+
+# This is a temporary forwarding target so that we can rename "libc-tests" to
+# "nacl-libc-tests".
+group("nacl-libc-tests") {
+  testonly = true
+  public_deps = [ ":libc-tests" ]
+}
