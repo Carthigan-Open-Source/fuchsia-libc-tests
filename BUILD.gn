@@ -56,7 +56,7 @@ executable("libc-large-tests") {
   ]
 }
 
-test_package("libc-tests") {
+test_package("nacl-libc-tests") {
   deps = [
     ":libc-large-tests",
     ":libc-tests-broken",
@@ -84,11 +84,4 @@ test_package("libc-tests") {
       dest = "testdata/fdopen_testdata"
     },
   ]
-}
-
-# This is a temporary forwarding target so that we can rename "libc-tests" to
-# "nacl-libc-tests".
-group("nacl-libc-tests") {
-  testonly = true
-  public_deps = [ ":libc-tests" ]
 }
