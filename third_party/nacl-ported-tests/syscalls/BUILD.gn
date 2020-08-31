@@ -9,9 +9,9 @@ source_set("small_tests") {
     "getpid_test.cc",
     "semaphore_tests.cc",
   ]
-  deps = [
-    "//third_party/googletest:gtest",
-  ]
+  deps = [ "//third_party/googletest:gtest" ]
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("small_tests_broken") {
@@ -21,7 +21,5 @@ source_set("small_tests_broken") {
     "mem_test.cc",
     "timefuncs_test.cc",
   ]
-  deps = [
-    "//third_party/googletest:gtest",
-  ]
+  deps = [ "//third_party/googletest:gtest" ]
 }

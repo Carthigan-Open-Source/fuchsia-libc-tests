@@ -5,10 +5,8 @@
 source_set("small_tests") {
   testonly = true
 
-  sources = [
-    "abi.cc",
-  ]
-  deps = [
-    "//third_party/googletest:gtest",
-  ]
+  sources = [ "abi.cc" ]
+  deps = [ "//third_party/googletest:gtest" ]
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
