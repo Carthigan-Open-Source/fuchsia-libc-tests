@@ -40,12 +40,13 @@ defines_list = [
     "WITH_TBSS",
     "TDATA_LARGE_ALIGN",
     "TBSS_LARGE_ALIGN",
-  ]
-# TODO(CF-237): Enable this when runtests runs packages correctly.
-# [
-#   "ExternLargeAlign",
-#   "EXTERN_LARGE_ALIGN"
-# ]
+  ],
+
+  # TODO(CF-237): Enable this when runtests runs packages correctly.
+  # [
+  #   "ExternLargeAlign",
+  #   "EXTERN_LARGE_ALIGN"
+  # ]
 ]
 
 source_set("small_tests") {
@@ -59,9 +60,10 @@ source_set("small_tests") {
 }
 
 shared_library("page_align_tls_dso") {
-  sources = [
-    "dso.cc",
-  ]
+  sources = [ "dso.cc" ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 foreach(casename_defines, defines_list) {
@@ -74,12 +76,8 @@ foreach(casename_defines, defines_list) {
       "-DTEST_NAME=Tls" + case_name + "Tests",
       "-DTESTCASE_NAME=TestTls" + case_name,
     ]
-    sources = [
-      "tls.cc",
-    ]
-    deps = [
-      "//third_party/googletest:gtest",
-    ]
+    sources = [ "tls.cc" ]
+    deps = [ "//third_party/googletest:gtest" ]
     if (case_name == "ExternLargeAlign") {
       deps += [ ":page_align_tls_dso" ]
     }
