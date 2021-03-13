@@ -2,14 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/test/test_package.gni")
+import("//src/sys/build/components.gni")
 
-executable("tests") {
-  output_name = "libc-tests"
+executable("libc-tests") {
   testonly = true
-  sources = [
-    "main.cc",
-  ]
+  sources = [ "main.cc" ]
   deps = [
     "//third_party/googletest:gtest",
     "//third_party/libc-tests/third_party/nacl-ported-tests/abi:small_tests",
@@ -32,9 +29,7 @@ executable("tests") {
 
 executable("libc-tests-broken") {
   testonly = true
-  sources = [
-    "main.cc",
-  ]
+  sources = [ "main.cc" ]
   deps = [
     "//third_party/googletest:gtest",
     "//third_party/libc-tests/third_party/nacl-ported-tests/fdopen_test:small_tests",
@@ -47,41 +42,40 @@ executable("libc-tests-broken") {
 
 executable("libc-large-tests") {
   testonly = true
-  sources = [
-    "main.cc",
-  ]
+  sources = [ "main.cc" ]
   deps = [
     "//third_party/googletest:gtest",
     "//third_party/libc-tests/third_party/nacl-ported-tests/libc:large_tests",
   ]
 }
 
-test_package("nacl-libc-tests") {
-  deps = [
-    ":libc-large-tests",
-    ":libc-tests-broken",
-    ":tests",
-  ]
+fuchsia_unittest_component("libc-tests-component") {
+  component_name = "libc-tests"
+  manifest = "meta/libc-tests.cmx"
+  deps = [ ":libc-tests" ]
+}
 
-  tests = [
-    {
-      name = "libc-tests"
-    },
+fuchsia_unittest_component("libc-large-tests-component") {
+  component_name = "libc-large-tests"
+  deps = [ ":libc-large-tests" ]
+}
 
-    {
-      name = "libc-large-tests"
-    },
-    {
-      name = "libc-tests-broken"
-      disabled = true
-    },
-  ]
+fuchsia_unittest_component("libc-tests-broken-component") {
+  component_name = "libc-tests-broken"
+  manifest = "meta/libc-tests-broken.cmx"
+  deps = [ ":libc-tests-broken" ]
+}
 
-  resources = [
-    {
-      path = rebase_path(
-              "third_party/nacl-ported-tests/fdopen_test/fdopen_testdata")
-      dest = "testdata/fdopen_testdata"
-    },
+resource("nacl-libc-tests-resources") {
+  sources = [ "third_party/nacl-ported-tests/fdopen_test/fdopen_testdata" ]
+  outputs = [ "data/testdata/fdopen_testdata" ]
+}
+
+fuchsia_test_package("nacl-libc-tests") {
+  test_components = [
+    ":libc-tests-component",
+    ":libc-large-tests-component",
+    ":libc-tests-broken-component",
   ]
+  deps = [ ":nacl-libc-tests-resources" ]
 }

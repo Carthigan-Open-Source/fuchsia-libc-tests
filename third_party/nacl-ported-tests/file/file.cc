@@ -4,10 +4,9 @@
  * found in the LICENSE file.
  */
 
-
 #include <errno.h>
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "gtest/gtest.h"
@@ -48,22 +47,18 @@ class FileTests : public ::testing::Test {
 
 #define TEXT_LINE_SIZE 1024
 
-
 /*
  * global text for text file generation and
  * testing.  table is NULL terminated.
  */
 
-static const char *gText[] = {
-  "Text output test\n",
-  "This is test text for text IO\n",
-  "Duplicate line\n",
-  "Duplicate line\n",
-  "Same as above\n",
-  "0123456789~!@#$%^&*()_+\n",
-  NULL
-};
-
+static const char* gText[] = {"Text output test\n",
+                              "This is test text for text IO\n",
+                              "Duplicate line\n",
+                              "Duplicate line\n",
+                              "Same as above\n",
+                              "0123456789~!@#$%^&*()_+\n",
+                              NULL};
 
 /*
  * function createBinaryTestData(testname)
@@ -75,7 +70,7 @@ static const char *gText[] = {
 void fopen_createBinaryFile(const char* testname) {
   // create and write 0..255 into binary testdata file
 
-  FILE *f = fopen("testdata256", "wb");
+  FILE* f = fopen("testdata256", "wb");
   ASSERT_NE(nullptr, f) << "failed on fopen() for " << testname;
   for (int i = 0; i < 256; ++i) {
     unsigned char c = (unsigned char)i;
@@ -88,7 +83,6 @@ void fopen_createBinaryFile(const char* testname) {
   fclose(f);
 }
 
-
 /*
  * function fread_bytes(testname, filename)
  *   Read and compare expected bytes from binary filename.
@@ -98,7 +92,7 @@ void fopen_createBinaryFile(const char* testname) {
  */
 
 void fread_bytes(const char* testname, const char* filename) {
-  FILE *f = fopen(filename, "rb");
+  FILE* f = fopen(filename, "rb");
   ASSERT_NE(nullptr, f) << "failed on fopen() for " << testname;
   for (int i = 0; i < 256; ++i) {
     unsigned char c;
@@ -115,7 +109,6 @@ void fread_bytes(const char* testname, const char* filename) {
   fclose(f);
 }
 
-
 /*
  * function fopen_fail(testname)
  *   Attempt to fopen a file that isn't there.
@@ -123,7 +116,7 @@ void fread_bytes(const char* testname, const char* filename) {
  */
 
 void fopen_fail(const char* testname) {
-  FILE *f = fopen("noexist.abc", "rb");
+  FILE* f = fopen("noexist.abc", "rb");
 
   if (NULL != f) {
     fclose(f);
@@ -134,7 +127,6 @@ void fopen_fail(const char* testname) {
                            << testname;
 }
 
-
 /*
  * function fread_256x1_block(testname)
  *   read and compare expected bytes from binary file
@@ -144,7 +136,7 @@ void fopen_fail(const char* testname) {
  */
 
 void fread_256x1_block(const char* testname) {
-  FILE *f = fopen("testdata256", "rb");
+  FILE* f = fopen("testdata256", "rb");
   ASSERT_NE(nullptr, f) << "failed on fopen() for " << testname;
   unsigned char c[256];
   memset(c, 0, sizeof(unsigned char) * 256);
@@ -153,11 +145,10 @@ void fread_256x1_block(const char* testname) {
   fclose(f);
   ASSERT_EQ(1ul, j) << "couldn't fread(&c, 256, 1, f) for " << testname;
   for (int i = 0; i < 256; ++i) {
-    ASSERT_EQ(c[i], (unsigned char)i) << "read bytes don't match for "
-                                      << testname;
+    ASSERT_EQ(c[i], (unsigned char)i)
+        << "read bytes don't match for " << testname;
   }
 }
-
 
 /*
  * function fread_1x256_block(testname)
@@ -168,7 +159,7 @@ void fread_256x1_block(const char* testname) {
  */
 
 void fread_1x256_block(const char* testname) {
-  FILE *f = fopen("testdata256", "rb");
+  FILE* f = fopen("testdata256", "rb");
   ASSERT_NE(nullptr, f) << "failed on fopen() for " << testname;
   unsigned char c[256];
   memset(c, 0, sizeof(unsigned char) * 256);
@@ -177,11 +168,10 @@ void fread_1x256_block(const char* testname) {
   fclose(f);
   ASSERT_EQ(256ul, j) << "couldn't fread(&c, 1, 256, f) for " << testname;
   for (int i = 0; i < 256; ++i) {
-    ASSERT_EQ(c[i], (unsigned char)i) << "read bytes don't match for "
-                                      << testname;
+    ASSERT_EQ(c[i], (unsigned char)i)
+        << "read bytes don't match for " << testname;
   }
 }
-
 
 /*
  * function fopen_createTextFile(testname)
@@ -190,7 +180,7 @@ void fread_1x256_block(const char* testname) {
  */
 
 void fopen_createTextFile(const char* testname) {
-  FILE *f = fopen("testdata.txt", "wt");
+  FILE* f = fopen("testdata.txt", "wt");
   ASSERT_NE(nullptr, f) << "fopen() testdata.txt (wt) for " << testname;
 
   for (int i = 0; NULL != gText[i]; ++i) {
@@ -204,7 +194,6 @@ void fopen_createTextFile(const char* testname) {
   fclose(f);
 }
 
-
 /*
  * function fgets_readText(testname)
  *   Read and compare expected text from test file.
@@ -213,7 +202,7 @@ void fopen_createTextFile(const char* testname) {
  */
 
 void fgets_readText(const char* testname) {
-  FILE *f = fopen("testdata.txt", "rt");
+  FILE* f = fopen("testdata.txt", "rt");
   ASSERT_NE(nullptr, f) << "Unable to open file for " << testname;
   char buffer[TEXT_LINE_SIZE];
   int index;
@@ -229,10 +218,9 @@ void fgets_readText(const char* testname) {
     }
   }
   fclose(f);
-  ASSERT_EQ(nullptr, gText[index]) << "unexpected eof() encountered for "
-                                   << testname;
+  ASSERT_EQ(nullptr, gText[index])
+      << "unexpected eof() encountered for " << testname;
 }
-
 
 /*
  * function fseek_filesize256(testname)
@@ -241,7 +229,7 @@ void fgets_readText(const char* testname) {
  */
 
 void fseek_filesize256(const char* testname) {
-  FILE *f = fopen("testdata256", "rb");
+  FILE* f = fopen("testdata256", "rb");
   ASSERT_NE(nullptr, f) << "fopen failed for " << testname;
   int x = fseek(f, 0, SEEK_END);
   if (0 == x) {
@@ -257,7 +245,6 @@ void fseek_filesize256(const char* testname) {
   }
 }
 
-
 /*
  * function fseek_simple_testdata256(testname)
  *   Verify a simple combination of fseek & fread.
@@ -270,7 +257,7 @@ void fseek_filesize256(const char* testname) {
 void fseek_simple_testdata256(const char* testname) {
   // test simple file seeking within testdata256
 
-  FILE *f = fopen("testdata256", "rb");
+  FILE* f = fopen("testdata256", "rb");
   ASSERT_NE(nullptr, f) << "fseek_simple_testdata256() could not fopen() for "
                         << testname;
 
@@ -316,7 +303,6 @@ void fseek_simple_testdata256(const char* testname) {
   }
 }
 
-
 /*
  * function fgets_filesize(testname)
  *   Determine the length of a text file using fgets & strlen
@@ -332,21 +318,20 @@ void fgets_filesize(const char* testname) {
     charcount += strlen(gText[i]);
   }
 
-  FILE *f = fopen("testdata.txt", "r");
+  FILE* f = fopen("testdata.txt", "r");
   ASSERT_NE(nullptr, f) << "fgets_filesize() failed on fopen() for "
                         << testname;
 
   char buffer[TEXT_LINE_SIZE];
   memset(buffer, 0, sizeof(char) * TEXT_LINE_SIZE);
-  while(NULL != fgets(buffer, TEXT_LINE_SIZE - 1, f)) {
+  while (NULL != fgets(buffer, TEXT_LINE_SIZE - 1, f)) {
     filecharcount += strlen(buffer);
   }
   fclose(f);
 
-  ASSERT_EQ(charcount, filecharcount) << "fgets_filesize() mismatch for "
-                                      << testname;
+  ASSERT_EQ(charcount, filecharcount)
+      << "fgets_filesize() mismatch for " << testname;
 }
-
 
 /*
  * function fopen_appendBinaryFile(testname)
@@ -359,7 +344,7 @@ void fopen_appendBinaryFile(const char* testname) {
   // first half: create a small file
   // write 0..99
 
-  FILE *f = fopen("testdata256", "wb");
+  FILE* f = fopen("testdata256", "wb");
   ASSERT_NE(nullptr, f) << "failed on fopen() for " << testname;
 
   for (int i = 0; i < 100; ++i) {
@@ -389,7 +374,6 @@ void fopen_appendBinaryFile(const char* testname) {
   fclose(f);
 }
 
-
 /*
  * function fopen_appendTextFile(testname)
  *   First create a text file with first 2 lines.
@@ -400,12 +384,12 @@ void fopen_appendBinaryFile(const char* testname) {
 void fopen_appendTextFile(const char* testname) {
   // create & write first 2 lines of gText[]
 
-  FILE *f = fopen("testdata.txt", "w");
+  FILE* f = fopen("testdata.txt", "w");
   int i = 0;
   ASSERT_NE(nullptr, f) << "fopen() testdata.txt (w+) for " << testname;
 
-  EXPECT_TRUE((gText[0]) && (gText[1])) << "gText table is too small! for "
-                                        << testname;
+  EXPECT_TRUE((gText[0]) && (gText[1]))
+      << "gText table is too small! for " << testname;
   if ((gText[0]) && (gText[1])) {
     // write first two lines
     fprintf(f, "%s", gText[i++]);
@@ -423,8 +407,6 @@ void fopen_appendTextFile(const char* testname) {
   }
   fclose(f);
 }
-
-
 
 /*
  * function test*()
@@ -532,7 +514,7 @@ void test18() {
   fopen_fail("test18");
 }
 
-TEST_F(FileTests, Test) {
+TEST_F(FileTests, DISABLED_Test) {
   // The order of executing these tests matters!
   test1();
   test2();

@@ -3,8 +3,8 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include <stdio.h>
 #include <pthread.h>
+#include <stdio.h>
 
 #include "gtest/gtest.h"
 
@@ -16,20 +16,14 @@ class CondWaitTests : public ::testing::Test {
     // You can do set-up work for each test here.
   }
 
-  ~CondWaitTests() override {
-  }
+  ~CondWaitTests() override {}
 
+  void SetUp() override {}
 
-  void SetUp() override {
-  }
-
-  void TearDown() override {
-  }
+  void TearDown() override {}
 };
 
-} //namespace
-
-
+}  // namespace
 
 struct ConditionPair {
   pthread_mutex_t* mutex;
@@ -37,7 +31,7 @@ struct ConditionPair {
 };
 
 void* lockingThread(void* data) {
-  ConditionPair* pair = (ConditionPair*) data;
+  ConditionPair* pair = (ConditionPair*)data;
   pthread_mutex_lock(pair->mutex);
   pthread_cond_broadcast(pair->condition);
   pthread_mutex_unlock(pair->mutex);
@@ -45,7 +39,7 @@ void* lockingThread(void* data) {
   return 0;
 }
 
-TEST_F(CondWaitTests, TestCondWait){
+TEST_F(CondWaitTests, DISABLED_TestCondWait) {
   // This test checks that pthread_cond_wait correctly interacts with the mutex
   // error checking state.
   pthread_mutex_t mutex;
@@ -60,10 +54,10 @@ TEST_F(CondWaitTests, TestCondWait){
 
   pthread_mutex_lock(&mutex);
 
-  ConditionPair pair = { &mutex, &condition };
+  ConditionPair pair = {&mutex, &condition};
   pthread_t thread;
-  pthread_create(&thread, NULL, lockingThread, (void*) &pair);
+  pthread_create(&thread, NULL, lockingThread, (void*)&pair);
 
-  pthread_cond_wait(&condition, &mutex); // releases mutex
+  pthread_cond_wait(&condition, &mutex);  // releases mutex
   EXPECT_EQ(0, pthread_mutex_unlock(&mutex));
 }

@@ -17,31 +17,26 @@ namespace {
 
 class FdOpenTests : public ::testing::Test {
  protected:
-
   FdOpenTests() {
     // You can do set-up work for each test here.
   }
 
-  ~FdOpenTests() override {
-  }
+  ~FdOpenTests() override {}
 
+  void SetUp() override {}
 
-  void SetUp() override {
-  }
-
-  void TearDown() override {
-  }
+  void TearDown() override {}
 };
 
-} //namespace
+}  // namespace
 
-extern char *testdata_dir;
+extern char* testdata_dir;
 
-TEST_F(FdOpenTests, TestFdOpen) {
+TEST_F(FdOpenTests, DISABLED_TestFdOpen) {
   const char* test_filename = strcat(testdata_dir, "/fdopen_testdata");
   int fd = open(test_filename, O_RDONLY);
   ASSERT_GT(fd, 0);
-  FILE *file = fdopen(fd, "r");
+  FILE* file = fdopen(fd, "r");
   ASSERT_EQ(fd, fileno(file));
   char buf[100];
   size_t count = fread(buf, 1, sizeof buf, file);

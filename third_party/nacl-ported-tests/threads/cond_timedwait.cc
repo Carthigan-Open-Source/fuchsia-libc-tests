@@ -4,17 +4,17 @@
  * found in the LICENSE file.
  */
 
+#include <errno.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <errno.h>
 #include <unistd.h>
-#include <pthread.h>
 
 #include "gtest/gtest.h"
 
 #define DEFAULT_CONDVAR_TIMEOUT_MS (100)
-#define DEFAULT_CPU_THRESHOLD_MS   (10 + (70-10)/2)
+#define DEFAULT_CPU_THRESHOLD_MS (10 + (70 - 10) / 2)
 
 namespace {
 
@@ -24,21 +24,16 @@ class CondTimedWaitTests : public ::testing::Test {
     // You can do set-up work for each test here.
   }
 
-  ~CondTimedWaitTests() override {
-  }
+  ~CondTimedWaitTests() override {}
 
+  void SetUp() override {}
 
-  void SetUp() override {
-  }
-
-  void TearDown() override {
-  }
+  void TearDown() override {}
 };
 
-} //namespace
+}  // namespace
 
-
-TEST_F(CondTimedWaitTests, TestCondTimedWait) {
+TEST_F(CondTimedWaitTests, DISABLED_TestCondTimedWait) {
   unsigned long t_timeout_msec = DEFAULT_CONDVAR_TIMEOUT_MS;
   pthread_mutex_t mu;
   pthread_cond_t cv;
@@ -47,11 +42,9 @@ TEST_F(CondTimedWaitTests, TestCondTimedWait) {
   clock_t t_end;
   double t_cpu_used_ms;
   unsigned long t_cpu_threshold_ms = DEFAULT_CPU_THRESHOLD_MS;
-  ASSERT_EQ(0, pthread_mutex_init(&mu,
-                                    (pthread_mutexattr_t const *) NULL));
+  ASSERT_EQ(0, pthread_mutex_init(&mu, (pthread_mutexattr_t const*)NULL));
 
-  ASSERT_EQ(0, pthread_cond_init(&cv,
-                                   (pthread_condattr_t const *) NULL));
+  ASSERT_EQ(0, pthread_cond_init(&cv, (pthread_condattr_t const*)NULL));
 
   ASSERT_EQ(0, pthread_mutex_lock(&mu));
 
@@ -65,6 +58,6 @@ TEST_F(CondTimedWaitTests, TestCondTimedWait) {
   t_start = clock();
   ASSERT_EQ(ETIMEDOUT, pthread_cond_timedwait(&cv, &mu, &ts));
   t_end = clock();
-  t_cpu_used_ms = 1000.0 * ((double) (t_end - t_start)) / CLOCKS_PER_SEC;
+  t_cpu_used_ms = 1000.0 * ((double)(t_end - t_start)) / CLOCKS_PER_SEC;
   EXPECT_LE(t_cpu_used_ms, t_cpu_threshold_ms) << "Excess CPU usuage";
 }

@@ -18,20 +18,14 @@ class ManyThreadsSeqTests : public ::testing::Test {
     // You can do set-up work for each test here.
   }
 
-  ~ManyThreadsSeqTests() override {
-  }
+  ~ManyThreadsSeqTests() override {}
 
+  void SetUp() override {}
 
-  void SetUp() override {
-  }
-
-  void TearDown() override {
-  }
+  void TearDown() override {}
 };
 
-} //namespace
-
-
+}  // namespace
 
 /*
  * This test checks that we can successfully create and join threads
@@ -41,11 +35,11 @@ class ManyThreadsSeqTests : public ::testing::Test {
  */
 const int kIterations = 10000;
 
-void *thread_func(void *unused_arg) {
+void* thread_func(void* unused_arg) {
   return NULL;
 }
 
-TEST_F(ManyThreadsSeqTests, TestManyThreadsSeq) {
+TEST_F(ManyThreadsSeqTests, DISABLED_TestManyThreadsSeq) {
   int rc;
   int index;
   for (index = 0; index < kIterations; index++) {
