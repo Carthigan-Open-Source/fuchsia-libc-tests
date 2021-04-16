@@ -27,6 +27,9 @@ source_set("small_tests_broken") {
   deps = [
     "//third_party/googletest:gtest",
   ]
+
+  # TODO(fxbug.dev/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("large_tests_broken") {
