@@ -42,7 +42,7 @@ defines_list = [
     "TBSS_LARGE_ALIGN",
   ],
 
-  # TODO(CF-237): Enable this when runtests runs packages correctly.
+  # TODO(fxbug.dev/4131): Enable this when runtests runs packages correctly.
   # [
   #   "ExternLargeAlign",
   #   "EXTERN_LARGE_ALIGN"
