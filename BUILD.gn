@@ -51,8 +51,9 @@ executable("libc-large-tests") {
 
 fuchsia_unittest_component("libc-tests-component") {
   component_name = "libc-tests"
-  manifest = "meta/libc-tests.cmx"
-  deps = [ ":libc-tests" ]
+  deps = [ ":libc-tests",
+  # Some tests use /tmp
+  "//src/sys/test_runners:tmp_storage" ]
 }
 
 fuchsia_unittest_component("libc-large-tests-component") {
@@ -62,7 +63,6 @@ fuchsia_unittest_component("libc-large-tests-component") {
 
 fuchsia_unittest_component("libc-tests-broken-component") {
   component_name = "libc-tests-broken"
-  manifest = "meta/libc-tests-broken.cmx"
   deps = [ ":libc-tests-broken" ]
 }
 
