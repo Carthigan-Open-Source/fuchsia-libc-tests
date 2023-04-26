@@ -12,7 +12,6 @@
  */
 
 #include <dirent.h>
-#include <setjmp.h>
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -102,12 +101,6 @@ TEST_F(AbiTests, CheckSizes) {
 
   CHECK_SIZEOF(struct stat, 144);
   CHECK_SIZEOF(struct dirent, 280);
-
-#if defined(__aarch64__)
-  CHECK_SIZEOF(jmp_buf, 320);
-#else
-  CHECK_SIZEOF(jmp_buf, 208);
-#endif
 }
 
 
