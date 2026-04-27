@@ -42,7 +42,7 @@ def GsutilCopySilent(src, dst):
   # Retry to compensate for storage flake.
   for attempt in range(3):
     process = subprocess.Popen(
-        ['gsutil', 'cp', src, dst],
+        ['gcloud', 'storage', 'cp', src, dst],
         env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     process_stdout, process_stderr = process.communicate()
     if process.returncode == 0:
