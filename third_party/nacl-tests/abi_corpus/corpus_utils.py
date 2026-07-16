@@ -31,7 +31,7 @@ class FailedTests(Exception):
 
 
 def GsutilCopySilent(src, dst):
-  """Invoke gsutil cp, swallowing the output, with retry.
+  """Invoke gcloud storage cp, swallowing the output, with retry.
 
   Args:
     src: src url.
