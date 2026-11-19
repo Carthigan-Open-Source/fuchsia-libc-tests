@@ -56,42 +56,48 @@ TEST_F(FloatMathTests, TestConstants) {
 TEST_F(FloatMathTests, TestCompares) {
   /* Attempt to prevent constant folding */
   volatile double x;
+  volatile double x2;
   volatile double y;
+  volatile double y2;
 
   printf("Comparing float constants\n");
   x = NAN;
-  ASSERT_TRUE(x != x);
-  ASSERT_TRUE(isunordered(x, x));
+  x2 = NAN;
+  ASSERT_TRUE(x != x2);
+  ASSERT_TRUE(isunordered(x, x2));
   CHECK_NAN(x + 3.0f);
-  CHECK_NAN(x + x);
-  CHECK_NAN(x - x);
-  CHECK_NAN(x / x);
+  CHECK_NAN(x + x2);
+  CHECK_NAN(x - x2);
+  CHECK_NAN(x / x2);
   CHECK_NAN(0.0 / x);
   CHECK_NAN(0.0 * x);
 
-  ASSERT_FALSE(x == x);
+  ASSERT_FALSE(x == x2);
 
   x = INFINITY;
-  ASSERT_TRUE(x == x);
-  ASSERT_FALSE(x == -x);
-  ASSERT_TRUE(-x == -x);
-  ASSERT_TRUE(x + 100.0 == x);
-  ASSERT_TRUE(x - 100.0 == x);
-  ASSERT_TRUE(-x - 100.0 == -x);
-  ASSERT_TRUE(-x + 100.0 == -x);
-  ASSERT_TRUE(-x < x);
-  ASSERT_FALSE(-x > x);
+  x2 = INFINITY;
+  ASSERT_TRUE(x == x2);
+  ASSERT_FALSE(x == -x2);
+  ASSERT_TRUE(-x == -x2);
+  ASSERT_TRUE(x + 100.0 == x2);
+  ASSERT_TRUE(x - 100.0 == x2);
+  ASSERT_TRUE(-x - 100.0 == -x2);
+  ASSERT_TRUE(-x + 100.0 == -x2);
+  ASSERT_TRUE(-x < x2);
+  ASSERT_FALSE(-x > x2);
 
   y = 0.0;
+  y2 = 0.0;
   CHECK_NAN(y * x);
-  CHECK_NAN(y / y);
-  CHECK_NAN(x / x);
-  CHECK_NAN(x - x);
+  CHECK_NAN(y / y2);
+  CHECK_NAN(x / x2);
+  CHECK_NAN(x - x2);
   y = NAN;
   CHECK_NAN(x * y);
 
   x = INFINITY;
-  CHECK_INF(x + x);
+  x2 = INFINITY;
+  CHECK_INF(x + x2);
   x = 1.0; y = 0.0;
   CHECK_INF(x / y);
 
@@ -108,12 +114,15 @@ TEST_F(FloatMathTests, TestDefined) {
    * function bodies (when statically linked).
    */
   volatile double x;
+  volatile double x2;
   volatile double y;
   volatile double z;
 
   printf("Checking lib calls that take NaN, etc, but return non-NaN.\n");
-  x = 0.0; y = 1.0;
-  EXPECT_EQ(pow(x, x), y);
+  x = 0.0;
+  x2 = 0.0;
+  y = 1.0;
+  EXPECT_EQ(pow(x, x2), y);
   z = NAN;
   EXPECT_EQ(pow(z, x), y);
   z = INFINITY;
@@ -121,7 +130,8 @@ TEST_F(FloatMathTests, TestDefined) {
 
   CHECK_INF(sqrt(z));
   x = -0.0;
-  EXPECT_EQ(sqrt(x), x);
+  x2 = -0.0;
+  EXPECT_EQ(sqrt(x), x2);
   x = INFINITY; y = 2.0;
   CHECK_INF(pow(x, y));
   x = 0.0; y = -INFINITY;

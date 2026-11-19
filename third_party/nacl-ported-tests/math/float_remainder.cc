@@ -78,6 +78,7 @@ TEST_F(FloatRemainderTests, TestRemainder) {
   /* Set up some volatile constants to block the optimizer. */
   volatile double zero = 0.0;
   volatile double nan = NAN;
+  volatile double nan2 = NAN;
   volatile double two = 2.0;
   volatile double onesix = 1.6;
   volatile double infinity = INFINITY;
@@ -97,8 +98,8 @@ TEST_F(FloatRemainderTests, TestRemainder) {
   CHECK_NAN(0, -onesix, nan);
   CHECK_NANF(0, (float)-onesix, (float)nan);
 
-  CHECK_NAN(0, nan, nan);
-  CHECK_NANF(0, (float)nan, (float)nan);
+  CHECK_NAN(0, nan, nan2);
+  CHECK_NANF(0, (float)nan, (float)nan2);
 
   CHECK_NAN(0, nan, infinity);
   CHECK_NANF(0, (float)nan, (float)infinity);
